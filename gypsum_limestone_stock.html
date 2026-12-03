@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b35">
+<title>GYPSUM & LIMESTONE STOCK</title>
+<style>
+:root{--green:#173b35;--mint:#e8f2ed;--bg:#f4f7f5;--ink:#182622;--muted:#66756f;--line:#dce6e0;--white:#fff;--red:#a43c35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif}
+header{background:var(--green);color:white;padding:22px 17px 18px}header h1{font-size:19px;margin:0 0 5px;letter-spacing:.2px}header p{margin:0;color:#d2e2da;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 13px;white-space:nowrap;color:var(--ink);font-weight:650}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #102c1b08}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:var(--mint);padding:12px;border-radius:12px}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:22px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font:inherit;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 15px;font:inherit;font-weight:700;width:100%;margin-top:13px}.btn.secondary{background:#edf3ef;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#fff0ee;color:var(--red);border:1px solid #f1d3cf}
+.muted{color:var(--muted);font-size:12px}.stockrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.stockrow:last-child{border:0}.stockrow b{font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:650}
+.empty{text-align:center;color:var(--muted);padding:20px 5px}.pill{display:inline-block;background:var(--mint);padding:4px 8px;border-radius:99px;font-size:12px}
+.entry{border-bottom:1px solid var(--line);padding:10px 0}.entry:last-child{border:0}.entrytop{display:flex;justify-content:space-between;gap:8px}.entry small{color:var(--muted)}
+@media(max-width:420px){.grid{gap:6px}.metric{padding:10px 8px}.metric strong{font-size:19px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>GYPSUM & LIMESTONE STOCK</h1><p>ထုတ်လုပ်မှု · အရောင်း · လက်ကျန်စာရင်း (အိတ်ရေ)</p></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="dashboard">အကျဉ်းချုပ်</button>
+<button class="tab" data-tab="add">စာရင်းသွင်း</button>
+<button class="tab" data-tab="history">မှတ်တမ်း</button>
+<button class="tab" data-tab="report">အစီရင်ခံစာ</button>
+</nav>
+<section id="dashboard" class="panel active">
+ <div class="card"><h2>စုစုပေါင်း လက်ကျန်</h2><div class="grid">
+  <div class="metric"><small>ဂျစ်ပဆမ်</small><strong id="gStock">0</strong><small>အိတ်</small></div>
+  <div class="metric"><small>ထုံးကျောက်</small><strong id="lStock">0</strong><small>အိတ်</small></div>
+  <div class="metric"><small>အားလုံး</small><strong id="allStock">0</strong><small>အိတ်</small></div>
+ </div></div>
+ <div class="card"><h2>ပစ္စည်းအလိုက် လက်ကျန်</h2><div id="stockList"></div></div>
+ <div class="card"><h2>ဒီနေ့ စာရင်း</h2><div class="grid">
+  <div class="metric"><small>ထုတ်လုပ်</small><strong id="todayIn">0</strong><small>အိတ်</small></div>
+  <div class="metric"><small>ရောင်းချ</small><strong id="todayOut">0</strong><small>အိတ်</small></div>
+  <div class="metric"><small>အသားတင်</small><strong id="todayNet">0</strong><small>အိတ်</small></div>
+ </div></div>
+</section>
+<section id="add" class="panel">
+ <div class="card"><h2>စာရင်းအသစ်သွင်းရန်</h2>
+  <label>ရက်စွဲ</label><input type="date" id="date">
+  <div class="row"><div><label>စာရင်းအမျိုးအစား</label><select id="kind"><option value="in">ထုတ်လုပ်မှု</option><option value="out">ရောင်းချမှု</option><option value="adjust">လက်ကျန်ပြင်ဆင်မှု (+ / −)</option></select></div>
+  <div><label>ပစ္စည်း</label><select id="product"><option value="g">ဂျစ်ပဆမ်</option><option value="l0">ထုံးကျောက် - 0</option><option value="l1">ထုံးကျောက် - 1</option><option value="l2">ထုံးကျောက် - 2</option><option value="l3">ထုံးကျောက် - 3</option><option value="l4">ထုံးကျောက် - 4</option></select></div></div>
+  <label>အိတ်အရေအတွက်</label><input type="number" id="qty" min="1" step="1" placeholder="ဥပမာ - 150">
+  <label>မှတ်ချက် (မဖြည့်လည်းရသည်)</label><input id="note" placeholder="ဥပမာ - မနက်ပိုင်းထုတ်လုပ်မှု">
+  <button class="btn" id="save">စာရင်းသိမ်းမည်</button>
+  <p class="muted">မှတ်ချက် - ထုတ်လုပ်မှုက လက်ကျန်တိုးပြီး အရောင်းက လက်ကျန်လျော့ပါမည်။ လက်ကျန်ပြင်ဆင်မှုတွင် အပေါင်း/အနုတ် ပမာဏ ထည့်နိုင်သည်။</p>
+ </div>
+</section>
+<section id="history" class="panel"><div class="card"><h2>စာရင်းမှတ်တမ်း</h2><div id="historyList"></div></div></section>
+<section id="report" class="panel">
+ <div class="card"><h2>ရက်စွဲအလိုက် အစီရင်ခံစာ</h2><label>စတင်ရက်</label><input type="date" id="from"><label>ပြီးဆုံးရက်</label><input type="date" id="to"><button class="btn" id="filter">ရှာမည်</button><div id="reportResult"></div></div>
+ <div class="card"><h3>ဒေတာ သိမ်းဆည်းမှု</h3><p class="muted">စာရင်းများကို ဤဖုန်း၏ browser ထဲတွင် သိမ်းထားပါသည်။ ဖုန်း/ဘရောက်ဇာဒေတာ မဖျက်ပါနှင့်။ အရန်သိမ်းရန် ဖိုင်ထုတ်ယူနိုင်သည်။</p><button class="btn secondary" id="export">စာရင်းအရန်ဖိုင် ထုတ်ယူမည်</button><label>အရန်ဖိုင် ပြန်သွင်းရန်</label><input type="file" id="importFile" accept=".json,application/json"><button class="btn secondary" id="import">အရန်ဖိုင် ပြန်သွင်းမည်</button></div>
+</section>
+</main>
+<script>
+const KEY='gl_stock_records_v1';
+let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){records=[]}
+const $=id=>document.getElementById(id);
+const names={g:'ဂျစ်ပဆမ်',l0:'ထုံးကျောက် - 0',l1:'ထုံးကျောက် - 1',l2:'ထုံးကျောက် - 2',l3:'ထုံးကျောက် - 3',l4:'ထုံးကျောက် - 4'};
+const today=()=>new Date().toLocaleDateString('en-CA');
+$('date').value=today();$('from').value=today();$('to').value=today();
+function save(){localStorage.setItem(KEY,JSON.stringify(records))}
+function signed(r){return r.kind==='in'?r.qty:r.kind==='out'?-r.qty:r.qty}
+function balances(){let b={g:0,l0:0,l1:0,l2:0,l3:0,l4:0};records.forEach(r=>b[r.product]+=signed(r));return b}
+function fmt(n){return Number(n||0).toLocaleString('en-US')}
+function kindName(k){return k==='in'?'ထုတ်လုပ်မှု':k==='out'?'ရောင်းချမှု':'လက်ကျန်ပြင်ဆင်မှု'}
+function render(){
+ const b=balances(),g=b.g,l= b.l0+b.l1+b.l2+b.l3+b.l4;
+ $('gStock').textContent=fmt(g);$('lStock').textContent=fmt(l);$('allStock').textContent=fmt(g+l);
+ $('stockList').innerHTML=Object.keys(names).map(k=>`<div class="stockrow"><span>${names[k]}</span><b>${fmt(b[k])} <small class="muted">အိတ်</small></b></div>`).join('');
+ const todays=records.filter(r=>r.date===today());const ins=todays.filter(r=>r.kind==='in').reduce((s,r)=>s+r.qty,0),outs=todays.filter(r=>r.kind==='out').reduce((s,r)=>s+r.qty,0);
+ $('todayIn').textContent=fmt(ins);$('todayOut').textContent=fmt(outs);$('todayNet').textContent=fmt(ins-outs);
+ $('historyList').innerHTML=records.length?records.slice().reverse().map(r=>`<div class="entry"><div class="entrytop"><b>${names[r.product]}</b><span class="pill">${kindName(r.kind)}</span></div><div>${r.kind==='out'?'-':r.kind==='in'?'+':r.qty>=0?'+':''}${fmt(r.qty)} အိတ် <small> · ${r.date}</small></div>${r.note?`<small>${escapeHtml(r.note)}</small>`:''}</div>`).join(''):'<div class="empty">စာရင်းမရှိသေးပါ</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab));if(btn.dataset.tab==='report')report()}));
+$('kind').addEventListener('change',()=>{$('qty').placeholder=$('kind').value==='adjust'?'အပေါင်း သို့မဟုတ် အနုတ် ပမာဏ':'ဥပမာ - 150';$('qty').min=$('kind').value==='adjust'?'-999999999':'1'});
+$('save').addEventListener('click',()=>{
+ const date=$('date').value,kind=$('kind').value,product=$('product').value,qty=Number($('qty').value),note=$('note').value.trim();
+ if(!date||!Number.isInteger(qty)||qty===0||(kind!=='adjust'&&qty<1)){alert('ရက်စွဲနှင့် မှန်ကန်သော အိတ်အရေအတွက် ဖြည့်ပါ။');return}
+ if(kind==='out'&&balances()[product]<qty){if(!confirm('လက်ကျန်ထက် ပိုရောင်းနေပါသည်။ ဆက်သိမ်းမလား?'))return}
+ if(kind==='adjust'&&balances()[product]+qty<0){if(!confirm('ပြင်ဆင်ပြီးနောက် လက်ကျန် အနုတ်ဖြစ်ပါမည်။ ဆက်သိမ်းမလား?'))return}
+ records.push({id:Date.now(),date,kind,product,qty,note});save();$('qty').value='';$('note').value='';render();alert('စာရင်း သိမ်းပြီးပါပြီ။');
+});
+function report(){
+ const from=$('from').value,to=$('to').value;const rs=records.filter(r=>(!from||r.date>=from)&&(!to||r.date<=to));
+ const ins=rs.filter(r=>r.kind==='in').reduce((s,r)=>s+r.qty,0),outs=rs.filter(r=>r.kind==='out').reduce((s,r)=>s+r.qty,0);
+ let by={g:{i:0,o:0},l0:{i:0,o:0},l1:{i:0,o:0},l2:{i:0,o:0},l3:{i:0,o:0},l4:{i:0,o:0}};
+ rs.forEach(r=>{if(r.kind==='in')by[r.product].i+=r.qty;if(r.kind==='out')by[r.product].o+=r.qty});
+ $('reportResult').innerHTML=`<hr><p><b>ထုတ်လုပ်မှုစုစုပေါင်း:</b> ${fmt(ins)} အိတ်</p><p><b>ရောင်းချမှုစုစုပေါင်း:</b> ${fmt(outs)} အိတ်</p><p><b>အသားတင်:</b> ${fmt(ins-outs)} အိတ်</p><table><thead><tr><th>ပစ္စည်း</th><th>ထုတ်လုပ်</th><th>ရောင်း</th></tr></thead><tbody>${Object.keys(names).map(k=>`<tr><td>${names[k]}</td><td>${fmt(by[k].i)}</td><td>${fmt(by[k].o)}</td></tr>`).join('')}</tbody></table>`;
+}
+$('filter').addEventListener('click',report);
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gypsum-limestone-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)});
+$('import').addEventListener('click',()=>{const f=$('importFile').files[0];if(!f){alert('အရန်ဖိုင် ရွေးပါ။');return}const rd=new FileReader();rd.onload=()=>{try{const data=JSON.parse(rd.result);if(!Array.isArray(data)||!data.every(r=>r.date&&names[r.product]&&['in','out','adjust'].includes(r.kind)&&Number.isInteger(r.qty)))throw Error();if(!confirm('လက်ရှိစာရင်းအားလုံးကို အရန်ဖိုင်စာရင်းဖြင့် အစားထိုးမည်လား?'))return;records=data;save();render();report();alert('ပြန်သွင်းပြီးပါပြီ။')}catch(e){alert('အရန်ဖိုင် မှန်ကန်မှုမရှိပါ။')}};rd.readAsText(f)});
+render();report();
+</script>
+</body></html>
